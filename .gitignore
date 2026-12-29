@@ -1,0 +1,9 @@
+# Identifiants de l'API : ne jamais les publier
+.env
+
+# Données et base locales
+data/
+
+# Fichiers générés par Python
+.venv/
+__pycache__/
