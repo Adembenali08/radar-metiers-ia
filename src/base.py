@@ -71,6 +71,8 @@ def main():
     connexion.executescript(SCHEMA.read_text(encoding="utf-8"))
 
     for fichier in sorted(DOSSIER_BRUT.glob("*.json")):
+        if fichier.stem.endswith("__junior"):
+            continue  # ces offres sont étudiées à part
         donnees = json.loads(fichier.read_text(encoding="utf-8"))
         recherche_id = ajouter_recherche(connexion, fichier, donnees["count"])
         for offre in donnees["results"]:

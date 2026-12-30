@@ -14,7 +14,7 @@ DOSSIER_BRUT = DOSSIER / "data" / "raw"
 URL = "https://api.adzuna.com/v1/api/jobs/fr/search/1"
 
 METIERS = ["data scientist", "data engineer", "ai engineer", "consultant data"]
-COMPETENCES = [None, "python", "sql", "docker", "rag"]  # None = sans compétence
+COMPETENCES = [None, "python", "sql", "docker", "rag", "junior"]  # None = sans compétence
 
 
 def chemin_fichier(metier, competence):
