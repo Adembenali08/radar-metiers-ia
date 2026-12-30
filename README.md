@@ -6,6 +6,8 @@ Il interroge l'API Adzuna, range les offres dans une base SQLite et affiche les 
 
 **Démo :** [radar-metiers-ia.streamlit.app](https://radar-metiers-ia.streamlit.app) (offres collectées les 29 et 30 décembre 2026)
 
+![Aperçu du tableau de bord](captures/1_apercu.png)
+
 Métiers suivis : AI Engineer, Consultant Data, Data Scientist et Data Engineer.
 
 ## Prérequis
