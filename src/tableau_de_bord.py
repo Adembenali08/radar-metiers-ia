@@ -2,6 +2,7 @@
 
 import sqlite3
 from pathlib import Path
+from salaires import salaires_par_metier
 
 import pandas as pd
 import streamlit as st
@@ -66,3 +67,23 @@ st.bar_chart(
 )
 sans_departement = int(offres["departement"].isna().sum())
 st.caption(f"Les 10 premiers départements. {sans_departement} offres n'ont pas de département.")
+
+st.header("Salaires")
+salaires = salaires_par_metier().reset_index()
+st.bar_chart(
+    salaires,
+    x="metier",
+    y="median",
+    x_label="",
+    y_label="Salaire annuel médian (€)",
+    horizontal=True,
+    sort="-median",
+    color="#257de0",
+)
+tableau = salaires[["metier", "count", "median"]]
+tableau.columns = ["Métier", "Nombre d'offres", "Salaire médian (€)"]
+st.dataframe(tableau, hide_index=True)
+st.caption(
+    "Seulement les offres avec un salaire annuel. Tous niveaux d'expérience : "
+    "ce n'est pas le salaire d'un junior."
+)
