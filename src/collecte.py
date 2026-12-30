@@ -35,11 +35,25 @@ def recherches_manquantes():
     ]
 
 
-def appeler_api(metier, competence):
+def lire_identifiants():
+    """Lit les identifiants Adzuna dans .env, ou s'arrête s'ils manquent."""
+    load_dotenv(DOSSIER / ".env")
+    identifiants = {
+        "app_id": os.getenv("ADZUNA_APP_ID"),
+        "app_key": os.getenv("ADZUNA_APP_KEY"),
+    }
+    if not all(identifiants.values()):
+        raise SystemExit(
+            "Identifiants manquants : copiez .env.example vers .env, "
+            "puis renseignez ADZUNA_APP_ID et ADZUNA_APP_KEY."
+        )
+    return identifiants
+
+
+def appeler_api(identifiants, metier, competence):
     """Envoie une recherche à Adzuna et renvoie la réponse."""
     parametres = {
-        "app_id": os.environ["ADZUNA_APP_ID"],
-        "app_key": os.environ["ADZUNA_APP_KEY"],
+        **identifiants,
         "what_phrase": metier,
         "results_per_page": 50,
     }
@@ -68,11 +82,11 @@ def main():
             print(" -", metier, "+", competence or "aucune compétence")
         return
 
-    load_dotenv(DOSSIER / ".env")
+    identifiants = lire_identifiants()
     DOSSIER_BRUT.mkdir(parents=True, exist_ok=True)
 
     for metier, competence in recherches:
-        donnees = appeler_api(metier, competence)
+        donnees = appeler_api(identifiants, metier, competence)
         texte = json.dumps(donnees, ensure_ascii=False, indent=2)
         chemin_fichier(metier, competence).write_text(texte, encoding="utf-8")
         print(metier, "+", competence or "aucune compétence", ":", donnees["count"], "offres")

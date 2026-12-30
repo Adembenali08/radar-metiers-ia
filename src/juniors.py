@@ -16,7 +16,7 @@ MOTS_SENIOR = {"senior", "sénior", "confirmé", "confirmée", "expérimenté", 
 
 
 def trouver_niveau(titre):
-    """"Lead Data Engineer (H/F)" -> "senior" """
+    """"Lead Data Engineer (H/F)" -> "sénior" """
     mots = set(normaliser(titre).split())
     if mots & MOTS_STAGE:
         return "stage ou alternance"
@@ -54,5 +54,3 @@ def compter_niveaux():
 
 if __name__ == "__main__":
     print(compter_niveaux())
-
-

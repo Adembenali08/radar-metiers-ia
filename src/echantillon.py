@@ -19,7 +19,7 @@ JOIN recherches ON recherches.id = offres_recherches.recherche_id
 WHERE recherches.competence IS NOT NULL
 """
 
-# Si le fichier existe déjà, on s'arrête pour ne pas effacer tes réponses
+# Si le fichier existe déjà, on s'arrête pour ne pas effacer les réponses déjà saisies
 if FICHIER.exists():
     raise SystemExit("Le fichier existe déjà : rien n'a été changé.")
 

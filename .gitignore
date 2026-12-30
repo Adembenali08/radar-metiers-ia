@@ -1,5 +1,7 @@
 # Identifiants de l'API : ne jamais les publier
 .env
+.env.*
+!.env.example
 
 # Données et base locales
 data/
@@ -7,5 +9,4 @@ data/
 # Fichiers générés par Python
 .venv/
 __pycache__/
-
-
+.pytest_cache/
