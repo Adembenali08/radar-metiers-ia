@@ -6,8 +6,9 @@ Métiers étudiés : AI Engineer, Consultant Data, Data Scientist et Data Engine
 
 ## Statut
 
-Projet en cours. Le tableau de bord fonctionne en local. Les résultats seront publiés après confirmation des conditions d'utilisation d'Adzuna.
+Tableau de bord en ligne : [radar-metiers-ia.streamlit.app](https://radar-metiers-ia.streamlit.app)
 
+Offres collectées les 29 et 30 décembre 2026.
 ## Fonctionnement
 
 1. `collecte.py` interroge l'API Adzuna et garde chaque réponse brute.
