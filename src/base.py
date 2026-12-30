@@ -30,16 +30,27 @@ def ajouter_recherche(connexion, fichier, nombre_offres):
     return curseur.lastrowid
 
 
+def lire_lieu(offre):
+    """["France", "Ile-de-France", "Paris"] -> ("Ile-de-France", "Paris")"""
+    zones = offre["location"].get("area", [])
+    region = zones[1] if len(zones) > 1 else None
+    departement = zones[2] if len(zones) > 2 else None
+    return region, departement
+
+
 def ajouter_offre(connexion, offre, recherche_id):
     """Ajoute une offre si elle est nouvelle, puis son lien avec la recherche."""
+    region, departement = lire_lieu(offre)
     connexion.execute(
-        "INSERT INTO offres VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) "
+        "INSERT INTO offres VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
         "ON CONFLICT (id) DO NOTHING",
         (
             offre["id"],
             offre["title"],
             offre["company"].get("display_name"),
             offre["location"]["display_name"],
+            departement,
+            region,
             offre["description"],
             offre.get("salary_min"),  # .get renvoie None si le salaire manque
             offre.get("salary_max"),

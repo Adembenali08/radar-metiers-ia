@@ -4,6 +4,8 @@ CREATE TABLE IF NOT EXISTS offres (
     titre            TEXT NOT NULL,
     entreprise       TEXT,
     ville            TEXT NOT NULL,
+    departement      TEXT,
+    region           TEXT,
     description      TEXT,
     salaire_min      REAL,
     salaire_max      REAL,
