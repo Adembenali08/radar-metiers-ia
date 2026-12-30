@@ -66,4 +66,4 @@ Lancer les tests :
 
 ## Source
 
-Données : The Adzuna API. Les offres collectées ne sont pas publiées dans ce dépôt.
+Données : [The Adzuna API](https://www.adzuna.fr/). Les offres collectées ne sont pas publiées dans ce dépôt.

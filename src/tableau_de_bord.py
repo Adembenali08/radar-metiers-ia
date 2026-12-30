@@ -61,8 +61,7 @@ tableau = salaires[["metier", "count", "median"]]
 tableau.columns = ["Métier", "Nombre d'offres", "Salaire médian (€)"]
 st.dataframe(tableau, hide_index=True)
 st.caption(
-    "Seulement les offres avec un salaire annuel. Tous niveaux d'expérience : "
-    "ce n'est pas le salaire d'un junior."
+    "Source : [The Adzuna API](https://www.adzuna.fr/). Tous niveaux d'expérience."
 )
 
 st.header("Et les juniors ?")
