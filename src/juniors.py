@@ -45,12 +45,15 @@ def lire_offres():
     return pd.DataFrame(lignes).drop_duplicates(subset="id")
 
 
-def main():
+def compter_niveaux():
+    """Renvoie un tableau : niveau, nombre d'offres."""
     offres = retirer_doublons(lire_offres())
     offres["niveau"] = offres["titre"].apply(trouver_niveau)
-    print("Offres :", len(offres))
-    print(offres["niveau"].value_counts())
+    return offres["niveau"].value_counts().reset_index(name="nombre")
 
 
 if __name__ == "__main__":
-    main()
+    print(compter_niveaux())
+
+if __name__ == "__main__":
+    print(compter_niveaux())

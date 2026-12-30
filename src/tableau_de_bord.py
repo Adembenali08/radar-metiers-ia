@@ -3,6 +3,7 @@
 import sqlite3
 from pathlib import Path
 from salaires import salaires_par_metier
+from juniors import compter_niveaux
 
 import pandas as pd
 import streamlit as st
@@ -86,4 +87,38 @@ st.dataframe(tableau, hide_index=True)
 st.caption(
     "Seulement les offres avec un salaire annuel. Tous niveaux d'expérience : "
     "ce n'est pas le salaire d'un junior."
+)
+
+st.header("Et les juniors ?")
+niveaux = compter_niveaux()
+st.write(
+    f"{niveaux['nombre'].sum()} offres contiennent le mot « junior » dans leur texte. "
+    "Mais que dit leur titre ?"
+)
+st.bar_chart(
+    niveaux,
+    x="niveau",
+    y="nombre",
+    x_label="",
+    y_label="Nombre d'offres",
+    horizontal=True,
+    sort="-nombre",
+    color="#257de0",
+)
+st.caption(
+    "Niveau repéré grâce aux mots du titre. Certaines offres concernent d'autres "
+    "métiers, comme développeur ou chef de projet."
+)
+
+st.header("Limites")
+annuels = int((offres["salaire_min"] >= 10000).sum())
+st.markdown(
+    f"""
+- **Échantillon :** 50 offres au maximum par recherche, et la plupart des recherches
+  demandaient une compétence précise. Ces offres ne représentent pas tout le marché.
+- **Compétences :** un mot présent dans l'annonce n'est pas toujours exigé.
+- **Salaires :** {annuels} offres sur {len(offres)} ont un salaire annuel. Adzuna ne donne
+  pas la période : elle est estimée à partir du montant.
+- **Doublons :** même titre, même entreprise et même ville. Il peut en rester quelques-uns.
+"""
 )
