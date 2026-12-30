@@ -7,3 +7,6 @@ data/
 # Fichiers générés par Python
 .venv/
 __pycache__/
+
+# Résultats : à publier seulement après l'accord d'Adzuna
+resultats/

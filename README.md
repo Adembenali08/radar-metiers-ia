@@ -40,6 +40,7 @@ La collecte envoie 24 appels à l'API. Sans `--envoyer`, elle affiche seulement 
 .\.venv\Scripts\python.exe src\collecte.py --envoyer
 .\.venv\Scripts\python.exe src\base.py
 .\.venv\Scripts\python.exe src\nettoyage.py
+.\.venv\Scripts\python.exe src\resultats.py
 .\.venv\Scripts\python.exe -m streamlit run src\tableau_de_bord.py
 ```
 
