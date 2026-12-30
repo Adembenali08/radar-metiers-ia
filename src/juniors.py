@@ -55,5 +55,4 @@ def compter_niveaux():
 if __name__ == "__main__":
     print(compter_niveaux())
 
-if __name__ == "__main__":
-    print(compter_niveaux())
+
