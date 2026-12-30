@@ -9,6 +9,7 @@ import streamlit as st
 DOSSIER = Path(__file__).resolve().parent.parent
 BASE = DOSSIER / "data" / "radar.db"
 REQUETE_COMPETENCES = DOSSIER / "sql" / "03_pourcentages.sql"
+REQUETE_LIEUX = DOSSIER / "sql" / "05_villes.sql" 
 
 
 def lire(requete):
@@ -50,3 +51,18 @@ st.bar_chart(
     color="#257de0",
 )
 st.caption("Compteurs Adzuna sur le texte complet des annonces. Doublons non retirés.")
+
+st.header("Lieux")
+departements = lire(REQUETE_LIEUX.read_text(encoding="utf-8"))
+st.bar_chart(
+    departements,
+    x="departement",
+    y="nombre",
+    x_label="",
+    y_label="Nombre d'offres",
+    horizontal=True,
+    sort="-nombre",
+    color="#257de0",
+)
+sans_departement = int(offres["departement"].isna().sum())
+st.caption(f"Les 10 premiers départements. {sans_departement} offres n'ont pas de département.")
