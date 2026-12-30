@@ -68,6 +68,13 @@ Ouvrir le tableau de bord :
 .\.venv\Scripts\python.exe -m streamlit run src\tableau_de_bord.py
 ```
 
+Mesurer le score du modèle, puis l'essayer sur un texte :
+
+```powershell
+.\.venv\Scripts\python.exe src\modele.py
+.\.venv\Scripts\python.exe src\modele.py "Pipelines de données avec Spark et Airflow"
+```
+
 Lancer les tests :
 
 ```powershell
@@ -83,6 +90,7 @@ Lancer les tests :
 | `src/nettoyage.py` | retire les doublons |
 | `src/salaires.py` | calcule le salaire annuel médian par métier |
 | `src/juniors.py` | classe les offres par niveau |
+| `src/modele.py` | devine à quel métier un texte ressemble |
 | `src/resultats.py` | exporte les totaux affichés par le tableau de bord |
 | `src/tableau_de_bord.py` | affiche les résultats avec Streamlit |
 | `sql/` | schéma de la base et requêtes d'analyse |
@@ -93,9 +101,11 @@ Lancer les tests :
 - **Doublons :** même titre, même entreprise et même ville.
 - **Salaires :** médiane des salaires annuels, moins sensible aux valeurs extrêmes que la moyenne.
 - **Juniors :** recherche du mot « junior » dans les annonces, puis classement d'après le titre.
+- **Modèle :** TF-IDF et régression logistique, entraînés sur les 499 offres trouvées pour un seul métier. Les noms de métiers sont retirés des textes, et les offres d'une même entreprise ne servent jamais à la fois à l'entraînement et au test. Le modèle retrouve le métier dans environ 53 % des cas, contre 31 % en répondant toujours le plus fréquent.
 
 ## Limites
 
+- Le modèle se trompe presque une fois sur deux, surtout pour AI Engineer. Le métier à deviner est celui de la recherche envoyée à l'API, pas une étiquette vérifiée à la main.
 - L'API n'a pas de filtre par expérience. Une annonce qui contient « junior » peut viser un profil sénior, d'où le classement par titre.
 - Les compétences, lieux et salaires portent sur tous les niveaux d'expérience.
 - La collecte garde 50 offres au maximum par recherche : l'échantillon ne représente pas tout le marché.

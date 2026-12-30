@@ -1,8 +1,9 @@
-"""Tests simples du nettoyage et du classement par niveau."""
+"""Tests simples du nettoyage, du classement par niveau et du modèle."""
 
 import pandas as pd
 
 from juniors import trouver_niveau
+from modele import creer_modele, deviner, masquer_metiers
 from nettoyage import normaliser, retirer_doublons
 
 
@@ -40,3 +41,15 @@ def test_niveaux():
 
 def test_stage_passe_avant_junior():
     assert trouver_niveau("Stage - Analyste Junior") == "stage ou alternance"
+
+
+def test_masquer_metiers():
+    texte = masquer_metiers("Data Scientist ou Ingénieur Python").split()
+    assert texte == ["ou", "Python"]
+
+
+def test_le_modele_reconnait_un_texte_simple():
+    textes = ["pipelines spark airflow"] * 3 + ["statistiques et prévisions"] * 3
+    metiers = ["data engineer"] * 3 + ["data scientist"] * 3
+    modele = creer_modele().fit(textes, metiers)
+    assert deviner(modele, "je connais spark et airflow").index[0] == "data engineer"
