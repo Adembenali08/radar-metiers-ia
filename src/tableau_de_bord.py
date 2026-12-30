@@ -63,28 +63,6 @@ tableau = salaires[["metier", "count", "median"]]
 tableau.columns = ["Métier", "Nombre d'offres", "Salaire médian (€)"]
 st.dataframe(tableau, hide_index=True)
 st.caption(
-    "Source : [The Adzuna API](https://www.adzuna.fr/). Tous niveaux d'expérience."
-)
-
-st.header("Et les juniors ?")
-niveaux = lire("juniors")
-st.write(
-    f"{niveaux['nombre'].sum()} offres contiennent le mot « junior » dans leur texte. "
-    "Mais que dit leur titre ?"
-)
-dessiner_barres(niveaux, "niveau", "nombre", "Nombre d'offres")
-st.caption(
-    "Seulement les offres avec un salaire annuel. Tous niveaux d'expérience : "
-    "ce n'est pas le salaire d'un junior."
-)
-
-st.header("Salaires")
-salaires = lire("salaires")
-dessiner_barres(salaires, "metier", "median", "Salaire annuel médian (€)")
-tableau = salaires[["metier", "count", "median"]]
-tableau.columns = ["Métier", "Nombre d'offres", "Salaire médian (€)"]
-st.dataframe(tableau, hide_index=True)
-st.caption(
     "Seulement les offres avec un salaire annuel. Tous niveaux d'expérience : "
     "ce n'est pas le salaire d'un junior."
 )
@@ -100,6 +78,8 @@ st.caption(
     "Niveau repéré grâce aux mots du titre. Certaines offres concernent d'autres "
     "métiers, comme développeur ou chef de projet."
 )
+
+st.header("Limites")
 st.markdown(
     f"""
 - **Échantillon :** 50 offres au maximum par recherche, et la plupart des recherches
