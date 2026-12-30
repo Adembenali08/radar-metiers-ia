@@ -1,0 +1,17 @@
+metier,competence,pourcentage
+ai engineer,python,67.8
+ai engineer,rag,60.1
+ai engineer,docker,33.0
+ai engineer,sql,23.3
+consultant data,sql,44.2
+consultant data,python,38.1
+consultant data,rag,10.2
+consultant data,docker,1.9
+data engineer,python,51.9
+data engineer,sql,50.3
+data engineer,docker,14.8
+data engineer,rag,7.4
+data scientist,python,55.2
+data scientist,sql,33.7
+data scientist,docker,13.8
+data scientist,rag,13.6
