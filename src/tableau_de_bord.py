@@ -6,7 +6,9 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-BASE = Path(__file__).resolve().parent.parent / "data" / "radar.db"
+DOSSIER = Path(__file__).resolve().parent.parent
+BASE = DOSSIER / "data" / "radar.db"
+REQUETE_COMPETENCES = DOSSIER / "sql" / "03_pourcentages.sql"
 
 
 def lire(requete):
@@ -32,3 +34,19 @@ milieu.metric("Avec un salaire", int(offres["salaire_min"].notna().sum()))
 droite.metric("Date de collecte", date_collecte)
 
 st.caption("Source : The Adzuna API. Tous niveaux d'expérience.")
+
+st.header("Compétences")
+pourcentages = lire(REQUETE_COMPETENCES.read_text(encoding="utf-8"))
+metier = st.selectbox("Choisis un métier", sorted(pourcentages["metier"].unique()))
+lignes = pourcentages[pourcentages["metier"] == metier]
+st.bar_chart(
+    lignes,
+    x="competence",
+    y="pourcentage",
+    x_label="",
+    y_label="Part des offres (%)",
+    horizontal=True,
+    sort="-pourcentage",
+    color="#257de0",
+)
+st.caption("Compteurs Adzuna sur le texte complet des annonces. Doublons non retirés.")
